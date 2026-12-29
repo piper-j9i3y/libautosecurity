@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include <errno.h>
-#include "errno_data.h"
+#include "../include/errno_data.h"
 
 #define LIBAUTOSECURITY_EXIT_FAILURE 50
 #define LIBAUTOSECURITY_EXIT_SUCCESS 0	
@@ -16,6 +16,7 @@ void libautosecurity_internal_default_error_handle(const char *func) {
 }
 
 FILE* s_fopen(const char *filename,const char *mode) {
+	errno = 0;
 	FILE *file = fopen(filename,mode);
 	if (file == NULL) {
 		libautosecurity_internal_default_error_handle("fopen");
