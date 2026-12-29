@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
-#include "libautosecurity_stdio.h"
+#include "include/libautosecurity_stdio.h"
 
 #define TEST_FILE "probe.txt"
 
